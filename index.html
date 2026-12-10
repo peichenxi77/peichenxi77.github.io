@@ -220,10 +220,7 @@ const comicUrls=[];
 function setupFolio(){
  box.querySelectorAll('.comic-shelf a').forEach((link,i)=>{
  if(!comicUrls[i]){
- const data=document.getElementById('art'+i).content.textContent.split(',')[1];
- const raw=atob(data),bytes=new Uint8Array(raw.length);
- for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);
- comicUrls[i]=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+ comicUrls[i]=document.getElementById('art'+i).content.textContent.trim();
  }
  link.querySelector('img').src=comicUrls[i];
  link.onclick=e=>{e.preventDefault();openArt(i,link)};
